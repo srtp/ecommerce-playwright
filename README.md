@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ShopNext - E-commerce + Playwright Practice
+
+โปรเจค E-commerce สร้างด้วย Next.js สำหรับฝึก Playwright automation
+
+## Tech Stack
+- **Next.js 16** + TypeScript
+- **Prisma 6** + SQLite
+- **NextAuth v5** (Authentication)
+- **Tailwind CSS**
+- **Playwright** (E2E Testing)
 
 ## Getting Started
 
-First, run the development server:
-
+### 1. Setup database
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run setup
+# หรือ run ทีละขั้น:
+npm run db:push     # สร้าง database
+npm run db:seed     # ใส่ข้อมูลตัวอย่าง
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Start dev server
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Run Playwright tests
+```bash
+npm test              # run ทุก test
+npm run test:ui       # เปิด Playwright UI mode (แนะนำ)
+npm run test:headed   # run แบบเห็น browser
+npm run test:auth     # test เฉพาะ authentication
+npm run test:shop     # test เฉพาะ shop/products
+npm run test:checkout # test เฉพาะ checkout flow
+npm run test:admin    # test เฉพาะ admin features
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Test Accounts
+| Role  | Email | Password |
+|-------|-------|----------|
+| Admin | admin@shop.com | admin1234 |
+| User  | user@shop.com  | user1234  |
 
-## Learn More
+## Pages & Features
 
-To learn more about Next.js, take a look at the following resources:
+| Page | URL | Description |
+|------|-----|-------------|
+| Home | `/` | Landing page |
+| Products | `/products` | Browse + search + filter |
+| Product Detail | `/products/[id]` | Add to cart |
+| Cart | `/cart` | View + remove items |
+| Checkout | `/checkout` | Multi-step: shipping → review → confirm |
+| My Orders | `/orders` | Order history |
+| Admin Dashboard | `/admin` | Stats overview |
+| Admin Products | `/admin/products` | CRUD products |
+| Admin Orders | `/admin/orders` | Update order status |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Playwright Learning Points
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### สิ่งที่ฝึกได้ในแต่ละ test file:
+- `auth.spec.ts` — Form interaction, navigation, error states
+- `shop.spec.ts` — Search/filter, locators, product cards
+- `checkout.spec.ts` — Multi-step form, state management
+- `admin.spec.ts` — CRUD operations, role-based access, table interactions
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### data-testid ที่ใช้ใน project
+ทุก interactive element มี `data-testid` attribute เพื่อให้ Playwright หาได้ง่าย เช่น:
+- `data-testid="btn-add-to-cart"`
+- `data-testid="input-email"`
+- `data-testid="product-card"`
